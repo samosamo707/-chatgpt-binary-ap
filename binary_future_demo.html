@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b18">
+<title>Binary Future</title>
+<style>
+:root{--bg:#070b18;--panel:#10182b;--panel2:#0c1324;--cyan:#55e6ff;--violet:#9b8cff;--text:#eef4ff;--muted:#9baac5;--line:#263653;--good:#65e6b1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#172a52 0,transparent 35%),radial-gradient(circle at 10% 35%,#24184c 0,transparent 30%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.wrap{max-width:850px;margin:auto;padding:22px 16px 44px}.hero{text-align:center;padding:22px 8px 18px}.orb{width:76px;height:76px;margin:0 auto 12px;border-radius:24px;background:linear-gradient(145deg,#152e52,#17113b);border:1px solid #42618e;box-shadow:0 0 32px #4bdfff35;display:grid;place-items:center;color:var(--cyan);font-size:27px;font-weight:800;letter-spacing:2px}.hero h1{margin:0;font-size:29px;letter-spacing:.3px}.hero p{color:var(--muted);margin:8px 0 0}.tag{display:inline-block;margin-top:12px;padding:5px 11px;border:1px solid #35516f;border-radius:30px;color:var(--cyan);font-size:12px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.tab{border:1px solid var(--line);background:#0c1425;color:var(--muted);padding:12px 7px;border-radius:13px;font-weight:650;font-size:14px}.tab.active{background:linear-gradient(120deg,#153451,#28204c);color:white;border-color:#4b9db5;box-shadow:0 0 18px #45dfff18}
+.card{background:linear-gradient(150deg,#111c31ed,#0b1222ed);border:1px solid var(--line);border-radius:19px;padding:18px;box-shadow:0 12px 35px #0003}.card h2{font-size:18px;margin:0 0 6px}.hint{color:var(--muted);font-size:13px;margin:0 0 14px;line-height:1.6}label{display:block;color:#cbd7ee;font-size:13px;margin:12px 0 7px}textarea,input,select{width:100%;border:1px solid #30415f;border-radius:12px;background:#080f1e;color:var(--text);padding:13px;font:inherit;outline:none}textarea{min-height:120px;resize:vertical;direction:auto}textarea:focus,input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #55e6ff15}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.btn{border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(100deg,#38cde8,#8a7dff);color:#06101d}.btn.secondary{background:#182640;color:#dce8ff;border:1px solid #344866}.output{margin-top:16px;background:#080f1e;border:1px solid #2b3e5d;border-radius:13px;padding:13px;min-height:88px;white-space:pre-wrap;overflow-wrap:anywhere;direction:auto;color:#bcefff;font-family:ui-monospace,monospace;font-size:14px}.status{min-height:20px;color:var(--good);font-size:13px;margin-top:8px}.hidden{display:none}.note{margin-top:15px;color:var(--muted);font-size:12px;line-height:1.7;text-align:center}.footer{text-align:center;color:#7485a3;font-size:11px;margin-top:22px}
+@media(min-width:620px){.wrap{padding-top:35px}.hero h1{font-size:35px}.card{padding:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+ <div class="orb">01</div>
+ <h1>Binary Future</h1>
+ <p>اكتشف عالم الأرقام الثنائية ببساطة</p>
+ <span class="tag">نسخة تجريبية تعمل دون إنترنت</span>
+</header>
+<nav class="tabs" aria-label="أدوات التطبيق">
+ <button class="tab active" data-tab="encode">نص ← Binary</button>
+ <button class="tab" data-tab="decode">Binary ← نص</button>
+ <button class="tab" data-tab="learn">مولّد للتعلّم</button>
+</nav>
+<section class="card" id="encode">
+ <h2>تحويل النص إلى أرقام ثنائية</h2>
+ <p class="hint">اكتب نصاً بالعربية أو الإنجليزية، وسيحوّله التطبيق إلى بايتات ثنائية بترميز UTF‑8.</p>
+ <label for="plain">النص</label>
+ <textarea id="plain" placeholder="مثال: مرحباً بالعالم"></textarea>
+ <div class="actions"><button class="btn" id="doEncode">حوّل إلى Binary</button><button class="btn secondary" data-clear="plain">مسح</button></div>
+ <div class="output" id="encoded" aria-live="polite">ستظهر النتيجة هنا…</div>
+ <div class="actions"><button class="btn secondary" data-copy="encoded">نسخ النتيجة</button></div><div class="status" id="encodeStatus"></div>
+</section>
+<section class="card hidden" id="decode">
+ <h2>فك الأرقام الثنائية إلى نص</h2>
+ <p class="hint">ألصق مجموعات من 0 و1. افصل كل بايت بمسافة، مثل: 01001000 01101001</p>
+ <label for="binary">الكود الثنائي</label>
+ <textarea id="binary" dir="ltr" placeholder="01001000 01101001"></textarea>
+ <div class="actions"><button class="btn" id="doDecode">فك التحويل</button><button class="btn secondary" data-clear="binary">مسح</button></div>
+ <div class="output" id="decoded" aria-live="polite">سيظهر النص هنا…</div>
+ <div class="actions"><button class="btn secondary" data-copy="decoded">نسخ النص</button></div><div class="status" id="decodeStatus"></div>
+</section>
+<section class="card hidden" id="learn">
+ <h2>مولّد أكواد للتجربة والتعلّم</h2>
+ <p class="hint">أنشئ سلسلة ثنائية عشوائية، وحدد طولها ثم جرّب فكّها في الأداة السابقة.</p>
+ <label for="length">عدد البتّات</label>
+ <select id="length"><option value="8">8 بت</option><option value="16" selected>16 بت</option><option value="32">32 بت</option><option value="64">64 بت</option><option value="128">128 بت</option></select>
+ <div class="actions"><button class="btn" id="generate">ولّد كوداً</button><button class="btn secondary" id="sendDecode">أرسله إلى أداة فك التحويل</button></div>
+ <div class="output" id="generated" dir="ltr">اضغط «ولّد كوداً» للبدء…</div>
+ <div class="status" id="learnStatus"></div>
+</section>
+<p class="note">معلومة: النصوص العربية تُحوّل باستخدام UTF‑8، لذلك قد ينتج عن الحرف الواحد أكثر من 8 بتّات. لا يرسل التطبيق نصوصك إلى أي خادم.</p>
+<footer class="footer">نسخة تجريبية مستقلة — غير تابعة أو معتمدة من OpenAI.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));
+ ['encode','decode','learn'].forEach(id=>$(id).classList.toggle('hidden',id!==btn.dataset.tab));
+}));
+function bytesToBinary(bytes){return Array.from(bytes,b=>b.toString(2).padStart(8,'0')).join(' ')}
+$('doEncode').addEventListener('click',()=>{
+ const s=$('plain').value;
+ if(!s){$('encoded').textContent='اكتب نصاً أولاً.';return}
+ $('encoded').textContent=bytesToBinary(new TextEncoder().encode(s));
+ $('encodeStatus').textContent='تم التحويل بنجاح.';
+});
+$('doDecode').addEventListener('click',()=>{
+ const raw=$('binary').value.trim();
+ if(!raw){$('decoded').textContent='ألصق كوداً ثنائياً أولاً.';return}
+ const compact=raw.replace(/[\s,]+/g,'');
+ if(!/^[01]+$/.test(compact)){ $('decoded').textContent='خطأ: استخدم الأرقام 0 و1 فقط، ويمكن وضع مسافات بين البايتات.';return}
+ if(compact.length%8!==0){$('decoded').textContent='خطأ: عدد البتّات يجب أن يكون من مضاعفات 8.';return}
+ try{
+  const bytes=new Uint8Array(compact.match(/.{8}/g).map(x=>parseInt(x,2)));
+  $('decoded').textContent=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+  $('decodeStatus').textContent='تم فك التحويل بنجاح.';
+ }catch(e){$('decoded').textContent='تعذّر فك الكود. قد لا يكون النص بترميز UTF‑8 صالح.'}
+});
+$('generate').addEventListener('click',()=>{
+ const n=Number($('length').value);
+ const arr=Array.from({length:n},()=>Math.random()<.5?'0':'1');
+ $('generated').textContent=arr.join('').match(/.{1,8}/g).join(' ');
+ $('learnStatus').textContent='تم إنشاء كود عشوائي للتدريب.';
+});
+$('sendDecode').addEventListener('click',()=>{
+ const val=$('generated').textContent;
+ if(!/^[01 ]+$/.test(val)){ $('learnStatus').textContent='ولّد كوداً أولاً.';return}
+ $('binary').value=val;
+ document.querySelector('[data-tab="decode"]').click();
+});
+document.querySelectorAll('[data-clear]').forEach(b=>b.addEventListener('click',()=>{$(b.dataset.clear).value='';}));
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+ const val=$(b.dataset.copy).textContent;
+ try{await navigator.clipboard.writeText(val);$(b.dataset.copy==='encoded'?'encodeStatus':'decodeStatus').textContent='تم النسخ.'}
+ catch(e){$(b.dataset.copy==='encoded'?'encodeStatus':'decodeStatus').textContent='تعذّر النسخ تلقائياً؛ حدّد النتيجة وانسخها.'}
+}));
+</script>
+</body>
+</html>
